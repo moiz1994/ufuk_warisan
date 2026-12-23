@@ -1277,4 +1277,6 @@ body.home .hero-actions { margin-bottom: 32px; }
   width: 40px;
   height: 40px;
   object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 6px rgba(10, 50, 28, 0.35));
 }
