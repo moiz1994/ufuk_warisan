@@ -117,8 +117,7 @@ h1, h2, h3, h4 {
 }
 
 .nav-container {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
   padding: 0 24px;
   height: 72px;
   display: flex;
@@ -1025,12 +1024,14 @@ h1, h2, h3, h4 {
     padding: 24px;
     gap: 8px;
     transform: translateY(-110%);
-    transition: transform var(--transition-mid);
+    visibility: hidden;
+    transition: transform var(--transition-mid), visibility var(--transition-mid);
     border-bottom: 1px solid rgba(30,120,70,0.18);
   }
 
   .nav-links.open {
     transform: translateY(0);
+    visibility: visible;
   }
 
   .nav-link { width: 100%; text-align: center; }
