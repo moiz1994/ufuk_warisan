@@ -790,7 +790,9 @@ h1, h2, h3, h4 {
 /* ===== TEAM ===== */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 800px;
+  margin: 0 auto;
   gap: 28px;
 }
 
