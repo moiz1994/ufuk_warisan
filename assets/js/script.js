@@ -67,28 +67,6 @@ const observer = new IntersectionObserver((entries) => {
 
 revealElements.forEach(el => observer.observe(el));
 
-// ===== ACTIVE NAV LINK ON SCROLL =====
-const sections = document.querySelectorAll('section[id]');
-const navLinksList = document.querySelectorAll('.nav-link:not(.nav-cta)');
-
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const id = entry.target.getAttribute('id');
-      navLinksList.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${id}`) {
-          link.classList.add('active');
-        }
-      });
-    }
-  });
-}, {
-  threshold: 0.4
-});
-
-sections.forEach(section => sectionObserver.observe(section));
-
 // ===== COUNTER ANIMATION =====
 function animateCounter(el, target, suffix = '', duration = 1500) {
   let start = 0;
@@ -125,19 +103,6 @@ const heroObserver = new IntersectionObserver((entries) => {
 
 const heroStats = document.querySelector('.hero-stats');
 if (heroStats) heroObserver.observe(heroStats);
-
-// ===== SMOOTH SCROLL OFFSET for fixed navbar =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
-});
 
 // ===== PARALLAX HERO =====
 const heroImg = document.querySelector('.hero-img');

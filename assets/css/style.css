@@ -1014,8 +1014,8 @@ h1, h2, h3, h4 {
   }
 }
 
-@media (max-width: 768px) {
-  .section { padding: 72px 0; }
+/* menu collapses to a button before the links run out of room */
+@media (max-width: 1140px) {
 
   .hamburger { display: flex; }
 
@@ -1047,6 +1047,10 @@ h1, h2, h3, h4 {
   }
 
   .nav-link { width: 100%; text-align: center; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
 
   .mv-grid { grid-template-columns: 1fr; }
   .sourcing-layout { grid-template-columns: 1fr; }
@@ -1112,4 +1116,126 @@ h1, h2, h3, h4 {
 
 .scroll-arrow {
   border-color: var(--white);
+}
+
+/* ===== SEPARATE PAGES ===== */
+.nav-link.active:not(.nav-cta) {
+  color: var(--green-400);
+  background: var(--bg-tint);
+}
+
+/* inner pages: clear the fixed menu and keep the footer at the bottom */
+body.inner {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.inner main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 72px;
+}
+
+body.inner main .section {
+  flex: 1;
+  padding: 56px 0 72px;
+}
+
+body.inner .section-header {
+  margin-bottom: 40px;
+}
+
+/* ===== PAGE BANNERS ===== */
+.page-hero {
+  --tint: hsla(142, 55%, 22%, 0.62);
+  --photo: url('../images/hero_produce.jpg');
+  background: linear-gradient(var(--tint), var(--tint)), var(--photo) center / cover;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 40px 0;
+  text-shadow: 0 2px 12px rgba(0, 40, 15, 0.6);
+}
+
+.page-hero--sourcing { --photo: url('../images/world_sourcing.jpg'); }
+.page-hero--infrastructure { --photo: url('../images/cold_storage.jpg'); }
+.page-hero--clientele,
+.page-hero--contact { --photo: url('../images/transport_fleet.jpg'); }
+
+.page-hero .section-title,
+.page-hero .section-desc {
+  color: var(--white);
+}
+
+.page-hero .section-title { margin-bottom: 8px; }
+
+.page-hero .section-tag {
+  color: var(--white);
+  background: hsla(142, 55%, 24%, 0.6);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== FRONT PAGE ===== */
+body.home #hero {
+  min-height: 82vh;
+  min-height: 82svh;
+}
+
+body.home .hero-content {
+  padding-top: 104px;
+  padding-bottom: 40px;
+}
+
+body.home .hero-actions { margin-bottom: 32px; }
+
+.home-intro { padding: 64px 0 72px; }
+.home-intro .section-header { margin-bottom: 40px; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 24px;
+  background: var(--white);
+  border: 1px solid rgba(30, 120, 70, 0.18);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.home-card:hover {
+  color: var(--text);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-green);
+}
+
+.home-card-icon { font-size: 2.2rem; }
+.home-card p { font-size: 0.9rem; color: var(--text-muted); flex: 1; }
+.home-card-link { font-size: 0.85rem; font-weight: 600; color: var(--green-400); }
+
+@media (max-width: 1024px) {
+  .home-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .home-grid { grid-template-columns: 1fr; }
+  .page-hero { min-height: 240px; }
+}
+
+@media (max-height: 760px) {
+  body.home .hero-content { padding-top: 92px; padding-bottom: 20px; }
+  body.home .hero-badge { margin-bottom: 16px; }
+  body.home .hero-title { font-size: clamp(2rem, 8vh, 4rem); margin-bottom: 16px; }
+  body.home .hero-desc { font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
+  body.home .hero-actions { margin-bottom: 24px; }
 }
