@@ -620,7 +620,7 @@ h1, h2, h3, h4 {
 }
 
 .country-flag {
-  font-size: 1.6rem;
+  display: flex;
   flex-shrink: 0;
 }
 
@@ -637,11 +637,6 @@ h1, h2, h3, h4 {
   color: var(--text);
 }
 
-.country-products {
-  font-size: 0.76rem;
-  color: var(--green-400);
-  font-weight: 500;
-}
 
 /* ===== CLIENTELE ===== */
 .clientele-grid {
@@ -1276,4 +1271,10 @@ body.home .hero-actions { margin-bottom: 32px; }
   font-family: var(--font-primary);
   font-size: 1.15rem;
   color: var(--text);
+}
+
+.country-flag img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
