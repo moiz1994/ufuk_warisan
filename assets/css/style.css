@@ -1239,3 +1239,41 @@ body.home .hero-actions { margin-bottom: 32px; }
   body.home .hero-desc { font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
   body.home .hero-actions { margin-bottom: 24px; }
 }
+
+/* ===== PRODUCT LIST ===== */
+.product-list {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  background: var(--white);
+  border: 1px solid rgba(30, 120, 70, 0.18);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-list li {
+  position: relative;
+  padding: 16px 0 16px 26px;
+  color: var(--text-muted);
+}
+
+.product-list li + li { border-top: 1px solid rgba(30, 120, 70, 0.14); }
+
+.product-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green-500);
+}
+
+.product-list strong {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  color: var(--text);
+}
